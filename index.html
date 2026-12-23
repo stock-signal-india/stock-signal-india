@@ -5,38 +5,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stock Signal India</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08111f;color:#e5edf8;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#101d31;border-bottom:1px solid #263750}
+body{
+ margin:0;background:#08111f;color:#e5edf8;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px 16px;background:#101d31;
+ border-bottom:1px solid #263750
+}
 header h1{margin:0;color:#38bdf8;font-size:25px}
 header p{margin:7px 0 0;color:#9aabc1;font-size:13px}
 .container{max-width:1050px;margin:auto;padding:18px}
-.status{background:#172941;border:1px solid #29415e;padding:13px;border-radius:10px;color:#fbbf24;font-size:13px;margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:#132239;border:1px solid #263b58;border-radius:12px;padding:16px;margin-bottom:15px}
+.status{
+ background:#172941;border:1px solid #29415e;
+ padding:13px;border-radius:10px;color:#fbbf24;
+ font-size:13px;margin-bottom:18px
+}
+.stats,.indicators{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+}
+.card{
+ background:#132239;border:1px solid #263b58;
+ border-radius:12px;padding:16px;margin-bottom:15px
+}
 .card small{color:#9aabc1}
 .card h2{font-size:21px;margin:10px 0 0}
 .blue{color:#38bdf8}
 .green{color:#4ade80}
 .red{color:#fb7185}
-.search{width:100%;padding:14px;border-radius:9px;border:1px solid #344a66;background:#0c192b;color:white;font-size:15px;margin:12px 0}
+.search,textarea{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #344a66;background:#0c192b;
+ color:white;font-size:15px;margin:12px 0
+}
+textarea{resize:vertical;min-height:110px}
 table{width:100%;border-collapse:collapse;min-width:570px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #293b54;font-size:13px}
+th,td{
+ text-align:left;padding:14px 10px;
+ border-bottom:1px solid #293b54;font-size:13px
+}
 th{color:#8fa6c1}
 .table-wrap{overflow-x:auto}
-.tag{background:#263b54;color:#fbbf24;padding:5px 8px;border-radius:6px;font-size:11px}
+.tag{
+ background:#263b54;color:#fbbf24;
+ padding:5px 8px;border-radius:6px;font-size:11px
+}
 .section-title{font-size:18px;margin:22px 0 12px}
-.indicators{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .indicators .card{margin:0}
+button{
+ padding:13px 18px;background:#38bdf8;border:0;
+ border-radius:8px;color:#08111f;font-weight:bold;
+ font-size:15px;cursor:pointer
+}
+button:active{opacity:.8}
+#analysisResult{
+ margin-top:16px;padding:14px;background:#0c192b;
+ border-radius:9px;line-height:1.9;overflow-wrap:anywhere
+}
 footer{text-align:center;padding:25px;color:#8193aa;font-size:12px}
 @media(max-width:600px){
-.stats{grid-template-columns:1fr}
-.indicators{grid-template-columns:1fr}
+ .stats,.indicators{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>📈 Stock Signal India</h1>
 <p>Indian Stock Market Analysis Dashboard</p>
@@ -49,18 +86,18 @@ footer{text-align:center;padding:25px;color:#8193aa;font-size:12px}
 </div>
 
 <div class="stats">
-<div class="card">
-<small>Market</small>
-<h2 class="blue">NSE / BSE</h2>
-</div>
-<div class="card">
-<small>Watchlist</small>
-<h2>10 Stocks</h2>
-</div>
-<div class="card">
-<small>Signal Status</small>
-<h2 class="blue">Waiting</h2>
-</div>
+ <div class="card">
+  <small>Market</small>
+  <h2 class="blue">NSE / BSE</h2>
+ </div>
+ <div class="card">
+  <small>Watchlist</small>
+  <h2>10 Stocks</h2>
+ </div>
+ <div class="card">
+  <small>Signal Status</small>
+  <h2 class="blue">Waiting</h2>
+ </div>
 </div>
 
 <h3 class="section-title">🔎 Search Stocks</h3>
@@ -68,6 +105,7 @@ footer{text-align:center;padding:25px;color:#8193aa;font-size:12px}
 placeholder="शेयर का नाम खोजें..." oninput="filterStocks()">
 
 <h3 class="section-title">⭐ NIFTY 50 Watchlist</h3>
+
 <div class="card table-wrap">
 <table>
 <thead>
@@ -86,7 +124,7 @@ placeholder="शेयर का नाम खोजें..." oninput="filterSt
 <tr><td>Infosys</td><td>INFY</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 <tr><td>Bharti Airtel</td><td>BHARTIARTL</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 <tr><td>State Bank of India</td><td>SBIN</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
-<tr><td>Larsen & Toubro</td><td>LT</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>Larsen &amp; Toubro</td><td>LT</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 <tr><td>ITC</td><td>ITC</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 <tr><td>Axis Bank</td><td>AXISBANK</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 </tbody>
@@ -95,17 +133,41 @@ placeholder="शेयर का नाम खोजें..." oninput="filterSt
 
 <h3 class="section-title">📊 Technical Indicators</h3>
 <div class="indicators">
-<div class="card"><small>RSI (14)</small><h2>--</h2><small>Waiting for data</small></div>
-<div class="card"><small>EMA (20 / 50)</small><h2>--</h2><small>Waiting for data</small></div>
-<div class="card"><small>MACD</small><h2>--</h2><small>Waiting for data</small></div>
+ <div class="card">
+  <small>RSI (14)</small>
+  <h2>--</h2>
+  <small>Waiting for data</small>
+ </div>
+ <div class="card">
+  <small>EMA (20 / 50)</small>
+  <h2>--</h2>
+  <small>Waiting for data</small>
+ </div>
+ <div class="card">
+  <small>MACD</small>
+  <h2>--</h2>
+  <small>Waiting for data</small>
+ </div>
 </div>
 
 <div class="card" style="margin-top:16px">
 <h3>🎯 Trading Signal</h3>
-<p class="blue">Signal engine: Not connected</p>
+<p class="blue">Signal engine: Manual analysis</p>
 <p style="color:#9aabc1;font-size:13px">
-Live data और technical indicators जुड़ने के बाद ही BUY, SELL या HOLD संकेत दिखेंगे।
+भाव डालने के बाद ही तकनीकी विश्लेषण उपलब्ध होगा।
 </p>
+</div>
+
+<!-- SINGLE TECHNICAL ANALYSIS ENGINE -->
+<div class="card">
+<h3>📊 Technical Analysis Engine</h3>
+<p>कम से कम 60 Closing Prices comma लगाकर डालें:</p>
+
+<textarea id="prices" placeholder="100,101,102,103,..."></textarea>
+
+<button onclick="analyseStock()">Analyze Stock</button>
+
+<div id="analysisResult"></div>
 </div>
 
 </div>
@@ -118,135 +180,120 @@ Educational purpose only. Not investment advice.
 <script>
 function filterStocks(){
  const q=document.getElementById("search").value.toLowerCase();
+
  document.querySelectorAll("#stockRows tr").forEach(row=>{
-  row.style.display=row.innerText.toLowerCase().includes(q)?"":"none";
+  row.style.display=
+   row.innerText.toLowerCase().includes(q)?"":"none";
  });
 }
-</script>
 
-<div class="card">
-<h3>📊 Technical Analysis Engine</h3>
-<p>कम से कम 60 closing prices comma लगाकर डालें:</p>
-<textarea id="prices" rows="4" style="width:100%;padding:12px;background:#0c192b;color:white;border:1px solid #344a66;border-radius:8px" placeholder="100,101,102,103,..."></textarea>
-<button onclick="analyseStock()" style="margin-top:12px;padding:12px;background:#38bdf8;border:0;border-radius:8px;color:#08111f;font-weight:bold">Analyse Stock</button>
-<div id="analysisResult" style="margin-top:15px"></div>
-</div>
+// EMA calculation
+function emaSeries(data,period){
+ const result=Array(data.length).fill(null);
 
-<script>
-function analyseStock(){
- const p=document.getElementById("prices").value
- .split(",").map(x=>Number(x.trim()));
+ if(data.length<period)return result;
 
- const out=document.getElementById("analysisResult");
+ let sum=0;
+ for(let i=0;i<period;i++)sum+=data[i];
 
- if(p.length<60 || p.some(x=>!Number.isFinite(x)||x<=0)){
- out.innerHTML="कम से कम 60 सही closing prices डालें।";
- return;
+ let previous=sum/period;
+ result[period-1]=previous;
+
+ const k=2/(period+1);
+
+ for(let i=period;i<data.length;i++){
+  previous=data[i]*k+previous*(1-k);
+  result[i]=previous;
  }
 
- function ema(data,n){
- let k=2/(n+1),v=data[0];
- for(let i=1;i<data.length;i++) v=data[i]*k+v*(1-k);
- return v;
- }
-
- let changes=p.slice(1).map((v,i)=>v-p[i]);
- let gains=changes.map(v=>Math.max(v,0));
- let losses=changes.map(v=>Math.max(-v,0));
- let ag=gains.slice(0,14).reduce((a,b)=>a+b,0)/14;
- let al=losses.slice(0,14).reduce((a,b)=>a+b,0)/14;
-
- for(let i=14;i<changes.length;i++){
- ag=(ag*13+gains[i])/14;
- al=(al*13+losses[i])/14;
- }
-
- let rsi=al===0?100:100-(100/(1+ag/al));
- let e20=ema(p,20),e50=ema(p,50);
-
- let macdSeries=p.map((_,i)=>{
- let d=p.slice(0,i+1);
- return ema(d,12)-ema(d,26);
- });
- let signal=ema(macdSeries,9);
- let macd=macdSeries[macdSeries.length-1];
- let hist=macd-signal;
-
- let decision="HOLD";
- if(e20>e50 && hist>0 && rsi>=50 && rsi<70) decision="BUY";
- if(e20<e50 && hist<0 && rsi>30 && rsi<=50) decision="SELL";
-
- out.innerHTML=`
- <h3>Signal: ${decision}</h3>
- RSI (14): ${rsi.toFixed(2)}<br>
- EMA 20: ${e20.toFixed(2)}<br>
- EMA 50: ${e50.toFixed(2)}<br>
- MACD: ${macd.toFixed(3)}<br>
- MACD Signal: ${signal.toFixed(3)}
- <p>यह गणना आपके डाले हुए भावों पर आधारित है।</p>`;
+ return result;
 }
-</script>
- 
-<div class="card">
-<h3>📊 Technical Analysis Engine</h3>
-<p>कम से कम 60 closing prices comma लगाकर डालें:</p>
-<textarea id="prices" rows="4" style="width:100%;padding:12px;background:#0c192b;color:white;border:1px solid #344a66;border-radius:8px" placeholder="100,101,102,103,..."></textarea>
-<button onclick="analyseStock()" style="margin-top:12px;padding:12px;background:#38bdf8;border:0;border-radius:8px;color:#08111f;font-weight:bold">Analyse Stock</button>
-<div id="analysisResult" style="margin-top:15px"></div>
-</div>
 
-<script>
-function analyseStock(){
- const p=document.getElementById("prices").value
- .split(",").map(x=>Number(x.trim()));
+// RSI calculation using Wilder smoothing
+function calculateRSI(prices){
+ const changes=prices.slice(1).map((v,i)=>v-prices[i]);
 
- const out=document.getElementById("analysisResult");
-
- if(p.length<60 || p.some(x=>!Number.isFinite(x)||x<=0)){
- out.innerHTML="कम से कम 60 सही closing prices डालें।";
- return;
- }
-
- function ema(data,n){
- let k=2/(n+1),v=data[0];
- for(let i=1;i<data.length;i++) v=data[i]*k+v*(1-k);
- return v;
- }
-
- let changes=p.slice(1).map((v,i)=>v-p[i]);
  let gains=changes.map(v=>Math.max(v,0));
  let losses=changes.map(v=>Math.max(-v,0));
- let ag=gains.slice(0,14).reduce((a,b)=>a+b,0)/14;
- let al=losses.slice(0,14).reduce((a,b)=>a+b,0)/14;
+
+ let avgGain=gains.slice(0,14).reduce((a,b)=>a+b,0)/14;
+ let avgLoss=losses.slice(0,14).reduce((a,b)=>a+b,0)/14;
 
  for(let i=14;i<changes.length;i++){
- ag=(ag*13+gains[i])/14;
- al=(al*13+losses[i])/14;
+  avgGain=(avgGain*13+gains[i])/14;
+  avgLoss=(avgLoss*13+losses[i])/14;
  }
 
- let rsi=al===0?100:100-(100/(1+ag/al));
- let e20=ema(p,20),e50=ema(p,50);
+ if(avgGain===0 && avgLoss===0)return 50;
+ if(avgLoss===0)return 100;
 
- let macdSeries=p.map((_,i)=>{
- let d=p.slice(0,i+1);
- return ema(d,12)-ema(d,26);
- });
- let signal=ema(macdSeries,9);
- let macd=macdSeries[macdSeries.length-1];
- let hist=macd-signal;
+ const rs=avgGain/avgLoss;
+ return 100-(100/(1+rs));
+}
+
+function analyseStock(){
+
+ const raw=document.getElementById("prices").value.trim();
+ const out=document.getElementById("analysisResult");
+
+ const parts=raw.split(/[,\s]+/).filter(x=>x.length>0);
+ const prices=parts.map(Number);
+
+ if(prices.length<60 ||
+    prices.some(x=>!Number.isFinite(x)||x<=0)){
+  out.innerHTML="कम से कम 60 सही और positive closing prices डालें।";
+  return;
+ }
+
+ const rsi=calculateRSI(prices);
+
+ const ema20=emaSeries(prices,20);
+ const ema50=emaSeries(prices,50);
+
+ const e20=ema20[ema20.length-1];
+ const e50=ema50[ema50.length-1];
+
+ const ema12=emaSeries(prices,12);
+ const ema26=emaSeries(prices,26);
+
+ const macdLine=[];
+
+ for(let i=0;i<prices.length;i++){
+  if(ema12[i]!==null && ema26[i]!==null){
+   macdLine.push(ema12[i]-ema26[i]);
+  }
+ }
+
+ const signalLine=emaSeries(macdLine,9);
+ const macd=macdLine[macdLine.length-1];
+ const signal=signalLine[signalLine.length-1];
+ const histogram=macd-signal;
 
  let decision="HOLD";
- if(e20>e50 && hist>0 && rsi>=50 && rsi<70) decision="BUY";
- if(e20<e50 && hist<0 && rsi>30 && rsi<=50) decision="SELL";
+
+ if(e20>e50 && histogram>0 && rsi>=50 && rsi<70){
+  decision="BUY";
+ }
+
+ if(e20<e50 && histogram<0 && rsi>30 && rsi<=50){
+  decision="SELL";
+ }
+
+ const color=decision==="BUY"?"#4ade80":
+             decision==="SELL"?"#fb7185":"#fbbf24";
 
  out.innerHTML=`
- <h3>Signal: ${decision}</h3>
- RSI (14): ${rsi.toFixed(2)}<br>
- EMA 20: ${e20.toFixed(2)}<br>
- EMA 50: ${e50.toFixed(2)}<br>
- MACD: ${macd.toFixed(3)}<br>
- MACD Signal: ${signal.toFixed(3)}
- <p>यह गणना आपके डाले हुए भावों पर आधारित है।</p>`;
+ <h3 style="color:${color}">Signal: ${decision}</h3>
+ <b>RSI (14):</b> ${rsi.toFixed(2)}<br>
+ <b>EMA 20:</b> ${e20.toFixed(2)}<br>
+ <b>EMA 50:</b> ${e50.toFixed(2)}<br>
+ <b>MACD:</b> ${macd.toFixed(3)}<br>
+ <b>MACD Signal:</b> ${signal.toFixed(3)}<br>
+ <b>MACD Histogram:</b> ${histogram.toFixed(3)}
+ <p style="color:#9aabc1;font-size:13px">
+ यह गणना आपके डाले हुए भावों पर आधारित है।
+ यह लाइव मार्केट डेटा या खरीद-बिक्री की गारंटी नहीं है।
+ </p>`;
 }
 </script>
 
