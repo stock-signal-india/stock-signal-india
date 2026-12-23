@@ -123,5 +123,132 @@ function filterStocks(){
  });
 }
 </script>
+
+<div class="card">
+<h3>📊 Technical Analysis Engine</h3>
+<p>कम से कम 60 closing prices comma लगाकर डालें:</p>
+<textarea id="prices" rows="4" style="width:100%;padding:12px;background:#0c192b;color:white;border:1px solid #344a66;border-radius:8px" placeholder="100,101,102,103,..."></textarea>
+<button onclick="analyseStock()" style="margin-top:12px;padding:12px;background:#38bdf8;border:0;border-radius:8px;color:#08111f;font-weight:bold">Analyse Stock</button>
+<div id="analysisResult" style="margin-top:15px"></div>
+</div>
+
+<script>
+function analyseStock(){
+ const p=document.getElementById("prices").value
+ .split(",").map(x=>Number(x.trim()));
+
+ const out=document.getElementById("analysisResult");
+
+ if(p.length<60 || p.some(x=>!Number.isFinite(x)||x<=0)){
+ out.innerHTML="कम से कम 60 सही closing prices डालें।";
+ return;
+ }
+
+ function ema(data,n){
+ let k=2/(n+1),v=data[0];
+ for(let i=1;i<data.length;i++) v=data[i]*k+v*(1-k);
+ return v;
+ }
+
+ let changes=p.slice(1).map((v,i)=>v-p[i]);
+ let gains=changes.map(v=>Math.max(v,0));
+ let losses=changes.map(v=>Math.max(-v,0));
+ let ag=gains.slice(0,14).reduce((a,b)=>a+b,0)/14;
+ let al=losses.slice(0,14).reduce((a,b)=>a+b,0)/14;
+
+ for(let i=14;i<changes.length;i++){
+ ag=(ag*13+gains[i])/14;
+ al=(al*13+losses[i])/14;
+ }
+
+ let rsi=al===0?100:100-(100/(1+ag/al));
+ let e20=ema(p,20),e50=ema(p,50);
+
+ let macdSeries=p.map((_,i)=>{
+ let d=p.slice(0,i+1);
+ return ema(d,12)-ema(d,26);
+ });
+ let signal=ema(macdSeries,9);
+ let macd=macdSeries[macdSeries.length-1];
+ let hist=macd-signal;
+
+ let decision="HOLD";
+ if(e20>e50 && hist>0 && rsi>=50 && rsi<70) decision="BUY";
+ if(e20<e50 && hist<0 && rsi>30 && rsi<=50) decision="SELL";
+
+ out.innerHTML=`
+ <h3>Signal: ${decision}</h3>
+ RSI (14): ${rsi.toFixed(2)}<br>
+ EMA 20: ${e20.toFixed(2)}<br>
+ EMA 50: ${e50.toFixed(2)}<br>
+ MACD: ${macd.toFixed(3)}<br>
+ MACD Signal: ${signal.toFixed(3)}
+ <p>यह गणना आपके डाले हुए भावों पर आधारित है।</p>`;
+}
+</script>
+ 
+<div class="card">
+<h3>📊 Technical Analysis Engine</h3>
+<p>कम से कम 60 closing prices comma लगाकर डालें:</p>
+<textarea id="prices" rows="4" style="width:100%;padding:12px;background:#0c192b;color:white;border:1px solid #344a66;border-radius:8px" placeholder="100,101,102,103,..."></textarea>
+<button onclick="analyseStock()" style="margin-top:12px;padding:12px;background:#38bdf8;border:0;border-radius:8px;color:#08111f;font-weight:bold">Analyse Stock</button>
+<div id="analysisResult" style="margin-top:15px"></div>
+</div>
+
+<script>
+function analyseStock(){
+ const p=document.getElementById("prices").value
+ .split(",").map(x=>Number(x.trim()));
+
+ const out=document.getElementById("analysisResult");
+
+ if(p.length<60 || p.some(x=>!Number.isFinite(x)||x<=0)){
+ out.innerHTML="कम से कम 60 सही closing prices डालें।";
+ return;
+ }
+
+ function ema(data,n){
+ let k=2/(n+1),v=data[0];
+ for(let i=1;i<data.length;i++) v=data[i]*k+v*(1-k);
+ return v;
+ }
+
+ let changes=p.slice(1).map((v,i)=>v-p[i]);
+ let gains=changes.map(v=>Math.max(v,0));
+ let losses=changes.map(v=>Math.max(-v,0));
+ let ag=gains.slice(0,14).reduce((a,b)=>a+b,0)/14;
+ let al=losses.slice(0,14).reduce((a,b)=>a+b,0)/14;
+
+ for(let i=14;i<changes.length;i++){
+ ag=(ag*13+gains[i])/14;
+ al=(al*13+losses[i])/14;
+ }
+
+ let rsi=al===0?100:100-(100/(1+ag/al));
+ let e20=ema(p,20),e50=ema(p,50);
+
+ let macdSeries=p.map((_,i)=>{
+ let d=p.slice(0,i+1);
+ return ema(d,12)-ema(d,26);
+ });
+ let signal=ema(macdSeries,9);
+ let macd=macdSeries[macdSeries.length-1];
+ let hist=macd-signal;
+
+ let decision="HOLD";
+ if(e20>e50 && hist>0 && rsi>=50 && rsi<70) decision="BUY";
+ if(e20<e50 && hist<0 && rsi>30 && rsi<=50) decision="SELL";
+
+ out.innerHTML=`
+ <h3>Signal: ${decision}</h3>
+ RSI (14): ${rsi.toFixed(2)}<br>
+ EMA 20: ${e20.toFixed(2)}<br>
+ EMA 50: ${e50.toFixed(2)}<br>
+ MACD: ${macd.toFixed(3)}<br>
+ MACD Signal: ${signal.toFixed(3)}
+ <p>यह गणना आपके डाले हुए भावों पर आधारित है।</p>`;
+}
+</script>
+
 </body>
 </html>
