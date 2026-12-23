@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Signal India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{background:#111c30;padding:20px;text-align:center;border-bottom:1px solid #26344d}
+header h1{color:#38bdf8;margin:0}
+header p{color:#9ca3af}
+.container{max-width:900px;margin:auto;padding:18px}
+.card{background:#17243a;padding:18px;border-radius:14px;margin:14px 0;border:1px solid #293b57}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#17243a;padding:16px;border-radius:12px}
+.green{color:#22c55e}.red{color:#f87171}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #40516c;background:#101b2d;color:white;font-size:16px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#0284c7;color:white;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+td,th{padding:13px 7px;border-bottom:1px solid #34445c;text-align:left}
+small{color:#9ca3af}
+footer{text-align:center;color:#94a3b8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>📈 STOCK SIGNAL INDIA</h1>
+<p>Indian Stock Market | NSE / BSE</p>
+</header>
+<div class="container">
+<div class="stats">
+<div class="stat"><small>MARKET</small><h2>INDIA</h2></div>
+<div class="stat"><small>TRADING</small><h2>INTRADAY</h2></div>
+</div>
+<div class="card">
+<h2>🔍 Search Stock</h2>
+<input id="search" placeholder="Search stock e.g. TCS, INFY">
+</div>
+<div class="card">
+<h2>Today's Stock Signals</h2>
+<small>DEMO DATA — LIVE SIGNALS NAHI HAIN</small>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Stock</th><th>Signal</th><th>Entry</th><th>Target</th><th>Stop Loss</th></tr></thead>
+<tbody id="stocks">
+<tr><td>RELIANCE</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+<tr><td>TCS</td><td class="red">SELL</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+<tr><td>INFOSYS</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+<tr><td>HDFC BANK</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+<tr><td>ICICI BANK</td><td class="red">SELL</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2>📊 Our Features</h2>
+<p>✔ Stock Market Analysis</p>
+<p>✔ Buy / Sell Signal Dashboard</p>
+<p>✔ Entry, Target & Stop Loss</p>
+<p>✔ NSE / BSE Stocks</p>
+<p>✔ Daily Market Updates</p>
+</div>
+<div class="card">
+<h3>⚠️ Risk Disclaimer</h3>
+<p>All signals shown here are demo examples, not real trading recommendations. Stock market investments are subject to market risks.</p>
+</div>
+</div>
+<footer>© 2026 Stock Signal India</footer>
+<script>
+document.getElementById('search').addEventListener('input',function(){
+let q=this.value.toUpperCase();
+document.querySelectorAll('#stocks tr').forEach(row=>{
+row.style.display=row.innerText.toUpperCase().includes(q)?'':'none';
+});
+});
+</script>
+</body>
+</html>
