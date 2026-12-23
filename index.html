@@ -1,79 +1,127 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stock Signal India</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{background:#111c30;padding:20px;text-align:center;border-bottom:1px solid #26344d}
-header h1{color:#38bdf8;margin:0}
-header p{color:#9ca3af}
-.container{max-width:900px;margin:auto;padding:18px}
-.card{background:#17243a;padding:18px;border-radius:14px;margin:14px 0;border:1px solid #293b57}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#17243a;padding:16px;border-radius:12px}
-.green{color:#22c55e}.red{color:#f87171}
-input{width:100%;padding:14px;border-radius:9px;border:1px solid #40516c;background:#101b2d;color:white;font-size:16px}
-button{padding:12px 18px;border:0;border-radius:8px;background:#0284c7;color:white;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse}
-td,th{padding:13px 7px;border-bottom:1px solid #34445c;text-align:left}
-small{color:#9ca3af}
-footer{text-align:center;color:#94a3b8;padding:25px}
+body{margin:0;background:#08111f;color:#e5edf8;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#101d31;border-bottom:1px solid #263750}
+header h1{margin:0;color:#38bdf8;font-size:25px}
+header p{margin:7px 0 0;color:#9aabc1;font-size:13px}
+.container{max-width:1050px;margin:auto;padding:18px}
+.status{background:#172941;border:1px solid #29415e;padding:13px;border-radius:10px;color:#fbbf24;font-size:13px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#132239;border:1px solid #263b58;border-radius:12px;padding:16px;margin-bottom:15px}
+.card small{color:#9aabc1}
+.card h2{font-size:21px;margin:10px 0 0}
+.blue{color:#38bdf8}
+.green{color:#4ade80}
+.red{color:#fb7185}
+.search{width:100%;padding:14px;border-radius:9px;border:1px solid #344a66;background:#0c192b;color:white;font-size:15px;margin:12px 0}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #293b54;font-size:13px}
+th{color:#8fa6c1}
+.table-wrap{overflow-x:auto}
+.tag{background:#263b54;color:#fbbf24;padding:5px 8px;border-radius:6px;font-size:11px}
+.section-title{font-size:18px;margin:22px 0 12px}
+.indicators{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.indicators .card{margin:0}
+footer{text-align:center;padding:25px;color:#8193aa;font-size:12px}
+@media(max-width:600px){
+.stats{grid-template-columns:1fr}
+.indicators{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <header>
-<h1>📈 STOCK SIGNAL INDIA</h1>
-<p>Indian Stock Market | NSE / BSE</p>
+<h1>📈 Stock Signal India</h1>
+<p>Indian Stock Market Analysis Dashboard</p>
 </header>
+
 <div class="container">
+
+<div class="status">
+● API CONNECTION PENDING — अभी लाइव मार्केट डेटा उपलब्ध नहीं है।
+</div>
+
 <div class="stats">
-<div class="stat"><small>MARKET</small><h2>INDIA</h2></div>
-<div class="stat"><small>TRADING</small><h2>INTRADAY</h2></div>
+<div class="card">
+<small>Market</small>
+<h2 class="blue">NSE / BSE</h2>
 </div>
 <div class="card">
-<h2>🔍 Search Stock</h2>
-<input id="search" placeholder="Search stock e.g. TCS, INFY">
+<small>Watchlist</small>
+<h2>10 Stocks</h2>
 </div>
 <div class="card">
-<h2>Today's Stock Signals</h2>
-<small>DEMO DATA — LIVE SIGNALS NAHI HAIN</small>
-<div style="overflow-x:auto">
+<small>Signal Status</small>
+<h2 class="blue">Waiting</h2>
+</div>
+</div>
+
+<h3 class="section-title">🔎 Search Stocks</h3>
+<input class="search" id="search" type="text"
+placeholder="शेयर का नाम खोजें..." oninput="filterStocks()">
+
+<h3 class="section-title">⭐ NIFTY 50 Watchlist</h3>
+<div class="card table-wrap">
 <table>
-<thead><tr><th>Stock</th><th>Signal</th><th>Entry</th><th>Target</th><th>Stop Loss</th></tr></thead>
-<tbody id="stocks">
-<tr><td>RELIANCE</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
-<tr><td>TCS</td><td class="red">SELL</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
-<tr><td>INFOSYS</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
-<tr><td>HDFC BANK</td><td class="green">BUY</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
-<tr><td>ICICI BANK</td><td class="red">SELL</td><td>Demo</td><td>Demo</td><td>Demo</td></tr>
+<thead>
+<tr>
+<th>Company</th>
+<th>Symbol</th>
+<th>Price</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody id="stockRows">
+<tr><td>Reliance Industries</td><td>RELIANCE</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>HDFC Bank</td><td>HDFCBANK</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>ICICI Bank</td><td>ICICIBANK</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>TCS</td><td>TCS</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>Infosys</td><td>INFY</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>Bharti Airtel</td><td>BHARTIARTL</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>State Bank of India</td><td>SBIN</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>Larsen & Toubro</td><td>LT</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>ITC</td><td>ITC</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
+<tr><td>Axis Bank</td><td>AXISBANK</td><td>--</td><td><span class="tag">Waiting</span></td></tr>
 </tbody>
 </table>
 </div>
+
+<h3 class="section-title">📊 Technical Indicators</h3>
+<div class="indicators">
+<div class="card"><small>RSI (14)</small><h2>--</h2><small>Waiting for data</small></div>
+<div class="card"><small>EMA (20 / 50)</small><h2>--</h2><small>Waiting for data</small></div>
+<div class="card"><small>MACD</small><h2>--</h2><small>Waiting for data</small></div>
 </div>
-<div class="card">
-<h2>📊 Our Features</h2>
-<p>✔ Stock Market Analysis</p>
-<p>✔ Buy / Sell Signal Dashboard</p>
-<p>✔ Entry, Target & Stop Loss</p>
-<p>✔ NSE / BSE Stocks</p>
-<p>✔ Daily Market Updates</p>
+
+<div class="card" style="margin-top:16px">
+<h3>🎯 Trading Signal</h3>
+<p class="blue">Signal engine: Not connected</p>
+<p style="color:#9aabc1;font-size:13px">
+Live data और technical indicators जुड़ने के बाद ही BUY, SELL या HOLD संकेत दिखेंगे।
+</p>
 </div>
-<div class="card">
-<h3>⚠️ Risk Disclaimer</h3>
-<p>All signals shown here are demo examples, not real trading recommendations. Stock market investments are subject to market risks.</p>
+
 </div>
-</div>
-<footer>© 2026 Stock Signal India</footer>
+
+<footer>
+Stock Signal India © 2026<br>
+Educational purpose only. Not investment advice.
+</footer>
+
 <script>
-document.getElementById('search').addEventListener('input',function(){
-let q=this.value.toUpperCase();
-document.querySelectorAll('#stocks tr').forEach(row=>{
-row.style.display=row.innerText.toUpperCase().includes(q)?'':'none';
-});
-});
+function filterStocks(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll("#stockRows tr").forEach(row=>{
+  row.style.display=row.innerText.toLowerCase().includes(q)?"":"none";
+ });
+}
 </script>
 </body>
 </html>
